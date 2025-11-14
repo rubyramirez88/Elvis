@@ -8,8 +8,8 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State private var message = "Peace"
-    @State private var imageName = "peacesign"
+    @State private var message = ""
+    @State private var imageName = ""
     
     var body: some View {
         VStack {
@@ -23,6 +23,7 @@ struct ContentView: View {
             Image(systemName: imageName)
                 .resizable()
                 .scaledToFit()
+                .frame(width: 300, height: 300)
             
             Text(message)
                 .font(.largeTitle)
@@ -36,7 +37,17 @@ struct ContentView: View {
                     message = "Peace"
                     imageName = "peacesign"
                 }
+                Button("Love") {
+                    message = "Love"
+                    imageName = "heart"
+                }
+                Button("Understanding") {
+                    message = "Understanding"
+                    imageName = "lightbulb"
+                }
             }
+            .tint(.purple)
+            .buttonStyle(.borderedProminent)
         }
         .padding()
     }
